@@ -73,7 +73,7 @@
             border-top: 1px solid #eee; z-index: 1000; padding-bottom: env(safe-area-inset-bottom);
             box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
         }
-        .nav-item { display: flex; flex-direction: column; align-items: center; color: #999; font-size: 9px; font-weight: 700; cursor: pointer; min-width: 52px; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; color: #999; font-size: 8px; font-weight: 700; cursor: pointer; min-width: 44px; flex: 1; }
         .nav-item.active { color: var(--accent); }
         .nav-item i { font-size: 20px; margin-bottom: 4px; }
 
@@ -316,6 +316,77 @@
         .order-toast[hidden] { display: none !important; }
         .order-toast i { color: var(--accent); margin-right: 8px; }
 
+        /* ORDERS */
+        .status-badge {
+            display: inline-block; padding: 8px 14px; border-radius: 20px;
+            font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .status-badge.confirmed { background: #e8f8ee; color: var(--mpesa); }
+        .status-badge.processing { background: #fff8e6; color: #b8860b; }
+        .status-badge.shipped { background: #e8f0ff; color: #2563eb; }
+        .status-badge.delivered { background: var(--bg-beige); color: var(--primary); }
+
+        .order-success-banner {
+            background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+            color: #fff; padding: 28px 20px; text-align: center;
+        }
+        .order-success-banner i { font-size: 48px; color: var(--accent); margin-bottom: 12px; }
+        .order-success-banner h2 { font-size: 24px; margin-bottom: 6px; }
+        .order-success-banner p { font-size: 13px; opacity: 0.85; }
+
+        .order-meta-card {
+            background: var(--bg-beige); border-radius: var(--radius);
+            padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow);
+        }
+        .order-meta-card h4 { font-size: 12px; color: #999; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+        .order-meta-row { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 1px solid #eee; }
+        .order-meta-row:last-child { border: none; }
+
+        .order-line {
+            display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid #eee; align-items: center;
+        }
+        .order-line img { width: 56px; height: 56px; object-fit: cover; border-radius: 10px; }
+        .order-line .qty { font-size: 11px; color: #999; }
+
+        .status-timeline { list-style: none; padding: 0; }
+        .status-timeline li {
+            display: flex; gap: 14px; padding: 14px 0; position: relative;
+        }
+        .status-timeline li:not(:last-child)::before {
+            content: ''; position: absolute; left: 11px; top: 32px; bottom: -4px;
+            width: 2px; background: #eee;
+        }
+        .status-timeline .dot {
+            width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center; font-size: 10px;
+            background: #eee; color: #999;
+        }
+        .status-timeline li.done .dot { background: var(--mpesa); color: #fff; }
+        .status-timeline li.active .dot { background: var(--accent); color: #000; box-shadow: 0 0 0 4px rgba(212,175,55,0.3); }
+        .status-timeline .step-title { font-weight: 700; font-size: 13px; }
+        .status-timeline .step-time { font-size: 11px; color: #999; margin-top: 2px; }
+
+        .past-order-card {
+            background: #fff; border: 1px solid #eee; border-radius: var(--radius);
+            padding: 16px; margin-bottom: 12px; cursor: pointer; box-shadow: var(--shadow);
+            transition: border-color 0.2s;
+        }
+        .past-order-card:hover { border-color: var(--accent); }
+        .past-order-card .top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+        .past-order-card .id { font-weight: 800; font-size: 13px; }
+        .past-order-card .date { font-size: 11px; color: #999; margin-top: 4px; }
+        .past-order-preview { display: flex; gap: 6px; margin-top: 10px; }
+        .past-order-preview img { width: 40px; height: 40px; object-fit: cover; border-radius: 8px; }
+        .past-order-preview .more {
+            width: 40px; height: 40px; background: var(--bg-beige); border-radius: 8px;
+            display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: #999;
+        }
+
+        .order-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+        .order-actions .btn-outline-dark {
+            background: transparent; color: var(--primary); border: 2px solid var(--primary);
+        }
+
         /* ——— DESKTOP / TABLET ——— */
         @media (min-width: 768px) {
             :root { --header-offset: 108px; }
@@ -408,6 +479,7 @@
         <a class="menu-link" href="#" onclick="navigate('wholesale');return false">Wholesale Orders</a>
         <a class="menu-link" href="#" onclick="navigate('about');return false">About</a>
         <a class="menu-link" href="#" onclick="navigate('contact');return false">Contact</a>
+        <a class="menu-link" href="#" onclick="navigate('orders');return false">My Orders</a>
         <div style="margin-top:24px;padding-top:20px;border-top:1px solid #eee;">
             <a class="btn btn-wa" href="https://wa.me/254712345678?text=Hi%20Shop%20Obote" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;">
                 <i class="fa-brands fa-whatsapp"></i> WhatsApp Quick Chat
@@ -429,8 +501,12 @@
                     <a href="#" onclick="navigate('wholesale');return false">Wholesale</a>
                     <a href="#" onclick="navigate('about');return false">About</a>
                     <a href="#" onclick="navigate('contact');return false">Contact</a>
+                    <a href="#" onclick="navigate('orders');return false">My Orders</a>
                 </nav>
                 <div class="header-actions">
+                    <div class="cart-wrap" onclick="viewOrders()" style="cursor:pointer;margin-right:4px" title="My Orders">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                    </div>
                     <div class="cart-wrap" onclick="toggleCart()">
                         <i class="fa-solid fa-bag-shopping"></i>
                         <span id="cart-count">0</span>
@@ -652,6 +728,20 @@
         </div>
     </main>
 
+    <!-- ORDER CONFIRMATION / DETAIL -->
+    <main id="order-detail-page" class="page no-search">
+        <div id="order-detail-content"></div>
+    </main>
+
+    <!-- MY ORDERS -->
+    <main id="orders-page" class="page no-search">
+        <div class="container">
+            <h2 class="luxury-font" style="font-size:26px;margin-bottom:6px">My Orders</h2>
+            <p style="font-size:12px;color:#999;margin-bottom:20px">Your order history on this device</p>
+            <div id="orders-list"></div>
+        </div>
+    </main>
+
     <!-- CHECKOUT -->
     <main id="checkout-page" class="page no-search">
         <div class="step-indicator">
@@ -791,7 +881,8 @@
         <div class="nav-item active" id="nav-home" onclick="navigate('home')"><i class="fa-solid fa-house"></i><span>HOME</span></div>
         <div class="nav-item" id="nav-shop" onclick="navigate('shop')"><i class="fa-solid fa-store"></i><span>SHOP</span></div>
         <div class="nav-item" id="nav-wholesale" onclick="navigate('wholesale')"><i class="fa-solid fa-boxes-packing"></i><span>WHOLESALE</span></div>
-        <div class="nav-item" id="nav-wishlist" onclick="navigate('wishlist')"><i class="fa-solid fa-heart"></i><span>WISHLIST</span></div>
+        <div class="nav-item" id="nav-orders" onclick="navigate('orders')"><i class="fa-solid fa-clipboard-list"></i><span>ORDERS</span></div>
+        <div class="nav-item" id="nav-wishlist" onclick="navigate('wishlist')"><i class="fa-solid fa-heart"></i><span>SAVED</span></div>
     </nav>
 
     <a class="fab-wa" href="https://wa.me/254712345678?text=Hi%20Shop%20Obote" target="_blank" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
@@ -903,6 +994,206 @@
         let currentP = null;
         let payMethod = 'stk';
         let activeCat = 'all';
+        let viewingOrderId = null;
+
+        const PAY_LABELS = {
+            stk: 'M-Pesa STK Push',
+            till: 'M-Pesa Till',
+            paybill: 'M-Pesa Paybill',
+            card: 'Card',
+            bank: 'Bank Transfer'
+        };
+
+        const STATUS_LABELS = {
+            confirmed: 'Payment received',
+            processing: 'Preparing order',
+            shipped: 'Out for delivery',
+            delivered: 'Delivered'
+        };
+
+        function getOrders() {
+            try { return JSON.parse(localStorage.getItem('obote_orders') || '[]'); }
+            catch { return []; }
+        }
+
+        function saveOrders(orders) {
+            localStorage.setItem('obote_orders', JSON.stringify(orders));
+        }
+
+        function generateOrderId() {
+            const d = new Date();
+            const pad = n => String(n).padStart(2, '0');
+            const rand = Math.floor(1000 + Math.random() * 9000);
+            return `OB-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}-${rand}`;
+        }
+
+        function formatOrderDate(iso) {
+            const d = new Date(iso);
+            return d.toLocaleString('en-KE', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        }
+
+        function buildTimeline(status) {
+            const rank = { confirmed: 0, processing: 1, shipped: 2, delivered: 3 }[status] ?? 0;
+            const titles = [
+                'Payment received',
+                'Order confirmed',
+                'Preparing your bags',
+                'Out for delivery',
+                'Delivered'
+            ];
+            const now = new Date();
+            return titles.map((title, i) => {
+                const done = i <= rank + 1;
+                const active = i === rank + 2;
+                const time = done
+                    ? new Date(now - (titles.length - i) * 45 * 60000).toLocaleString('en-KE', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' })
+                    : '';
+                return { title, done, active, time };
+            });
+        }
+
+        function createOrder(name, phone, location) {
+            const items = cart.map(c => ({
+                id: c.id, name: c.name, price: c.price, qty: c.qty, img: c.img
+            }));
+            const total = items.reduce((a, i) => a + i.price * i.qty, 0);
+            const now = new Date().toISOString();
+            return {
+                id: generateOrderId(),
+                date: now,
+                status: 'confirmed',
+                customer: { name, phone, location },
+                payment: payMethod,
+                paymentLabel: PAY_LABELS[payMethod] || payMethod,
+                items,
+                total,
+                timeline: buildTimeline('confirmed')
+            };
+        }
+
+        function viewOrders() { navigate('orders'); }
+
+        function viewOrder(id) {
+            viewingOrderId = id;
+            navigate('order-detail');
+        }
+
+        function renderOrderDetail() {
+            const el = document.getElementById('order-detail-content');
+            const order = getOrders().find(o => o.id === viewingOrderId);
+            if (!order) {
+                el.innerHTML = `<div class="container" style="padding:40px 20px;text-align:center">
+                    <p style="color:#999;margin-bottom:16px">Order not found.</p>
+                    <button class="btn btn-gold" onclick="navigate('orders')">View all orders</button>
+                </div>`;
+                return;
+            }
+            const statusClass = order.status || 'confirmed';
+            const statusText = STATUS_LABELS[statusClass] || order.status;
+
+            el.innerHTML = `
+                <div class="order-success-banner">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <h2 class="luxury-font">Thank you!</h2>
+                    <p>Your order has been placed successfully.</p>
+                </div>
+                <div class="container" style="padding-bottom:32px">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin:20px 0 16px;flex-wrap:wrap;gap:10px">
+                        <div>
+                            <p style="font-size:11px;color:#999;font-weight:700">ORDER ID</p>
+                            <p style="font-size:18px;font-weight:800">${order.id}</p>
+                            <p style="font-size:12px;color:#999;margin-top:4px">${formatOrderDate(order.date)}</p>
+                        </div>
+                        <span class="status-badge ${statusClass}">${statusText}</span>
+                    </div>
+
+                    <div class="order-meta-card">
+                        <h4>Order status</h4>
+                        <ul class="status-timeline">
+                            ${order.timeline.map(s => `
+                                <li class="${s.done ? 'done' : ''} ${s.active ? 'active' : ''}">
+                                    <div class="dot"><i class="fa-solid ${s.done ? 'fa-check' : 'fa-circle'}"></i></div>
+                                    <div>
+                                        <p class="step-title">${s.title}</p>
+                                        ${s.time ? `<p class="step-time">${s.time}</p>` : '<p class="step-time">Pending</p>'}
+                                    </div>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="order-meta-card">
+                        <h4>Delivery details</h4>
+                        <div class="order-meta-row"><span>Name</span><b>${order.customer.name}</b></div>
+                        <div class="order-meta-row"><span>Phone</span><b>${order.customer.phone}</b></div>
+                        <div class="order-meta-row"><span>Location</span><b>${order.customer.location}</b></div>
+                        <div class="order-meta-row"><span>Payment</span><b>${order.paymentLabel}</b></div>
+                    </div>
+
+                    <div class="order-meta-card">
+                        <h4>Items ordered</h4>
+                        ${order.items.map(item => `
+                            <div class="order-line">
+                                <img src="${item.img}" alt="" onerror="imgFallback(this)">
+                                <div style="flex:1">
+                                    <p style="font-weight:600;font-size:13px">${item.name}</p>
+                                    <p class="qty">Qty: ${item.qty}</p>
+                                </div>
+                                <b style="color:var(--accent)">KSh ${(item.price * item.qty).toLocaleString()}</b>
+                            </div>
+                        `).join('')}
+                        <div style="display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin-top:14px;padding-top:14px;border-top:1px solid #eee">
+                            <span>Total paid</span>
+                            <span style="color:var(--accent)">KSh ${order.total.toLocaleString()}</span>
+                        </div>
+                    </div>
+
+                    <div class="order-actions">
+                        <button class="btn btn-gold" onclick="navigate('shop')">Continue shopping</button>
+                        <button class="btn btn-outline-dark btn" onclick="navigate('orders')">View all orders</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderOrdersList() {
+            const list = document.getElementById('orders-list');
+            const orders = getOrders().slice().reverse();
+            if (!orders.length) {
+                list.innerHTML = `
+                    <div style="text-align:center;padding:48px 20px;background:var(--bg-beige);border-radius:var(--radius)">
+                        <i class="fa-solid fa-bag-shopping" style="font-size:40px;color:#ddd;margin-bottom:16px"></i>
+                        <p style="font-weight:600;margin-bottom:8px">No orders yet</p>
+                        <p style="font-size:13px;color:#999;margin-bottom:20px">When you place an order, it will appear here.</p>
+                        <button class="btn btn-gold" onclick="navigate('shop')">Start shopping</button>
+                    </div>`;
+                return;
+            }
+            list.innerHTML = orders.map(o => {
+                const previews = o.items.slice(0, 3);
+                const extra = o.items.length - 3;
+                const statusClass = o.status || 'confirmed';
+                return `
+                    <div class="past-order-card" onclick="viewOrder('${o.id}')">
+                        <div class="top">
+                            <div>
+                                <p class="id">${o.id}</p>
+                                <p class="date">${formatOrderDate(o.date)}</p>
+                            </div>
+                            <span class="status-badge ${statusClass}">${STATUS_LABELS[statusClass] || o.status}</span>
+                        </div>
+                        <p style="font-size:13px;color:#666">${o.items.length} item${o.items.length > 1 ? 's' : ''} · ${o.paymentLabel}</p>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+                            <div class="past-order-preview">
+                                ${previews.map(i => `<img src="${i.img}" alt="" onerror="imgFallback(this)">`).join('')}
+                                ${extra > 0 ? `<div class="more">+${extra}</div>` : ''}
+                            </div>
+                            <b style="color:var(--accent);font-size:16px">KSh ${o.total.toLocaleString()}</b>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
 
         function productCard(p, compact) {
             const w = wishlist.includes(p.id);
@@ -971,17 +1262,19 @@
             document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
             const nav = document.getElementById('nav-' + pageId);
             if (nav) nav.classList.add('active');
-            document.getElementById('bot-nav').style.display = pageId === 'checkout' ? 'none' : 'flex';
+            document.getElementById('bot-nav').style.display = ['checkout', 'order-detail'].includes(pageId) ? 'none' : 'flex';
             const hideSearch = page.classList.contains('no-search');
             document.getElementById('header-search').style.display = hideSearch ? 'none' : 'flex';
             document.documentElement.style.setProperty('--header-offset', hideSearch ? (window.innerWidth >= 1024 ? '88px' : '70px') : (window.innerWidth >= 1024 ? '128px' : '118px'));
             const fab = document.querySelector('.fab-wa');
-            if (fab) fab.style.display = pageId === 'checkout' ? 'none' : 'flex';
+            if (fab) fab.style.display = ['checkout', 'order-detail'].includes(pageId) ? 'none' : 'flex';
             window.scrollTo(0, 0);
             closeAllDrawers();
             closeProduct();
             if (pageId === 'wishlist') renderWishlist();
             if (pageId === 'shop') renderShopGrid(activeCat);
+            if (pageId === 'orders') renderOrdersList();
+            if (pageId === 'order-detail') renderOrderDetail();
             hideOrderToast();
         }
 
@@ -1182,7 +1475,13 @@
                 alert('Please fill in name, phone and delivery location.');
                 return;
             }
-            /* Prototype: STK, Till, Paybill, Card & Bank all count as paid */
+            /* Prototype: payment assumed successful */
+            const order = createOrder(name, phone, loc);
+            const orders = getOrders();
+            orders.push(order);
+            saveOrders(orders);
+            viewingOrderId = order.id;
+
             cart = [];
             updateCartUI();
             document.getElementById('checkout-name').value = '';
@@ -1190,8 +1489,8 @@
             document.getElementById('checkout-location').value = '';
             const transCode = document.getElementById('trans-code');
             if (transCode) transCode.value = '';
-            navigate('home');
-            showOrderSuccess();
+
+            navigate('order-detail');
         }
 
         function orderOnWhatsApp() {
